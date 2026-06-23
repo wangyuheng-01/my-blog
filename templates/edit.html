@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑' if post else '写文章' }}{% endblock %}
+{% block content %}
+<h3>{{ '编辑文章' if post else '写新文章' }}</h3>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">标题</label>
+        <input type="text" class="form-control" name="title" value="{{ post.title if post else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">分类</label>
+        <select class="form-select" name="category">
+            {% for cat in categories %}
+            <option value="{{ cat }}" {% if post and post.category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">内容 (支持 Markdown)</label>
+        <textarea class="form-control" name="content" rows="15" required>{{ post.content if post else '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-success">发布</button>
+    <a href="/" class="btn btn-secondary">取消</a>
+</form>
+{% endblock %}
