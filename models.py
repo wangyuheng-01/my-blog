@@ -23,16 +23,17 @@ class PostModel:
                 "SELECT * FROM posts WHERE category=? ORDER BY created_at DESC LIMIT ? OFFSET ?",
                 (category, size, offset)
             )
+            posts = [dict(row) for row in cursor.fetchall()]
             cursor.execute("SELECT COUNT(*) as total FROM posts WHERE category=?", (category,))
+            total = cursor.fetchone()['total']
         else:
             cursor.execute(
                 "SELECT * FROM posts ORDER BY created_at DESC LIMIT ? OFFSET ?",
                 (size, offset)
             )
+            posts = [dict(row) for row in cursor.fetchall()]
             cursor.execute("SELECT COUNT(*) as total FROM posts")
-        
-        posts = [dict(row) for row in cursor.fetchall()]
-        total = cursor.fetchone()['total']
+            total = cursor.fetchone()['total']
         
         # 获取所有分类
         cursor.execute("SELECT name FROM categories")
